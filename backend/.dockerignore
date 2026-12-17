@@ -10,3 +10,4 @@ lib64
 Makefile
 pyvenv.cfg
 var
+.mxdev_cache

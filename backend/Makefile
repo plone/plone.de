@@ -32,7 +32,10 @@ IMAGE_NAME=ghcr.io/jonaspiterek/plone.de-backend
 IMAGE_TAG=latest
 
 # Python checks
-PYTHON?=python3
+# The Plone 6.0 Docker images run Python 3.11, so develop on 3.11 too.
+# With pyenv, .python-version selects the exact patch release.
+PYTHON_VERSION_REQUIRED=3.11
+PYTHON?=python$(PYTHON_VERSION_REQUIRED)
 
 # installed?
 ifeq (, $(shell which $(PYTHON) ))
@@ -40,10 +43,9 @@ ifeq (, $(shell which $(PYTHON) ))
 endif
 
 # version ok?
-PYTHON_VERSION_MIN=3.8
-PYTHON_VERSION_OK=$(shell $(PYTHON) -c "import sys; print((int(sys.version_info[0]), int(sys.version_info[1])) >= tuple(map(int, '$(PYTHON_VERSION_MIN)'.split('.'))))")
-ifeq ($(PYTHON_VERSION_OK),0)
-  $(error "Need python $(PYTHON_VERSION) >= $(PYTHON_VERSION_MIN)")
+PYTHON_VERSION_OK=$(shell $(PYTHON) -c "import sys; print(int('%d.%d' % sys.version_info[:2] == '$(PYTHON_VERSION_REQUIRED)'))")
+ifneq ($(PYTHON_VERSION_OK),1)
+  $(error "Need Python $(PYTHON_VERSION_REQUIRED): $(PYTHON) is missing or another version. With pyenv, run: pyenv install $(shell cat $(BACKEND_FOLDER)/.python-version)")
 endif
 
 

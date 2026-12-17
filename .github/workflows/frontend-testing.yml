@@ -193,6 +193,8 @@ jobs:
           stack_name: 'testing-plone-de'
           env_file: |
             STACK_NAME=${{ env.STACK_NAME }}
+            BACKEND_IMAGE=${{ env.IMAGE_NAME_PREFIX }}-backend
+            FRONTEND_IMAGE=${{ env.IMAGE_NAME_PREFIX }}-frontend
             DB_HOST=${{ vars.DB_HOST }}
             DB_PORT=${{ vars.DB_PORT }}
             DB_NAME=${{ vars.DB_NAME }}

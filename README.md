@@ -6,7 +6,7 @@ The german destination for Plone
 
 ### Development Setup
 
-- Python 3.11
+- Python 3.11 (see `backend/.python-version`)
 - Node ^18 || ^20
 - yarn
 - Docker

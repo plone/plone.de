@@ -1,5 +1,6 @@
-ARG PLONE_VERSION=6.0.10.1
+ARG PLONE_VERSION=6.0.17
 FROM plone/plone-backend:${PLONE_VERSION}
+ARG PLONE_VERSION
 
 LABEL maintainer="Jonas Piterek <piterek@kitconcept.com>" \
       org.label-schema.name="plonede-acceptance" \
@@ -9,14 +10,14 @@ LABEL maintainer="Jonas Piterek <piterek@kitconcept.com>" \
 ENV ZSERVER_HOST=0.0.0.0
 ENV ZSERVER_PORT=55001
 ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,plonede"
-ENV APPLY_PROFILES="dlr.internet:default"
-RUN ./bin/pip install "plone.app.robotframework==2.0.0a6" "plone.app.testing[robot]==7.0.0a3"
+ENV APPLY_PROFILES="plonede:default"
 
 # Add local code
 COPY . .
 
-# Install local requirements and fix permissions
-RUN ./bin/pip install -r requirements.txt \
+# Install local requirements plus the robot test server, and fix permissions
+RUN sed "s/PLONE_VERSION/${PLONE_VERSION}/g" constraints-template.txt > constraints.txt \
+    && ./bin/pip install -r requirements.txt "plone.app.robotframework" "plone.app.testing[robot]" \
     && chown -R plone: /app
 
 CMD ["./bin/robot-server",  "plone.app.robotframework.testing.VOLTO_ROBOT_TESTING"]

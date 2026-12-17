@@ -9,7 +9,7 @@ on:
 env:
   IMAGE_NAME_PREFIX: ghcr.io/plone/plone.de
   IMAGE_NAME_SUFFIX: backend
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.11"
   STACK_PARAM: latest
   STACK_NAME: testing-plone-de
   STACK_PREFIX: testing_plonede
@@ -95,26 +95,20 @@ jobs:
   tests:
     if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python:
-          - 3.11
-        plone:
-          - '6.0.10.1'
+    needs: meta
 
     defaults:
       run:
         working-directory: ./backend
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Setup Plone ${{ matrix.plone }} with Python ${{ matrix.python }}
-        uses: plone/setup-plone@v2.0.0
+      - name: Setup Plone ${{ needs.meta.outputs.PLONE_VERSION }} with Python ${{ env.PYTHON_VERSION }}
+        uses: plone/setup-plone@v3.0.0
         with:
-          python-version: ${{ matrix.python }}
-          plone-version: ${{ matrix.plone }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          plone-version: ${{ needs.meta.outputs.PLONE_VERSION }}
 
       - name: Install package
         run: |
@@ -197,6 +191,8 @@ jobs:
           stack_name: 'testing-plone-de'
           env_file: |
             STACK_NAME=${{ env.STACK_NAME }}
+            BACKEND_IMAGE=${{ env.IMAGE_NAME_PREFIX }}-backend
+            FRONTEND_IMAGE=${{ env.IMAGE_NAME_PREFIX }}-frontend
             DB_HOST=${{ vars.DB_HOST }}
             DB_PORT=${{ vars.DB_PORT }}
             DB_NAME=${{ vars.DB_NAME }}

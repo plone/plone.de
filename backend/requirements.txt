@@ -2,8 +2,9 @@
 -e src/plonede[test]
 
 zope.testrunner
-relstorage==4.0.0
-psycopg2==2.9.9
+# Same versions as the plone/server-builder image ships (EXTRA_PACKAGES)
+relstorage==4.1.1
+psycopg2==2.9.10
 
 # Add required add-ons
 # (Ideally add them in setup.py for plonede)

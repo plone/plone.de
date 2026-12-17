@@ -8,7 +8,7 @@ on:
 
 env:
   IMAGE_NAME_PREFIX: ghcr.io/plone/plone.de
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.11"
   STACK_NAME: plone-de
   STACK_PREFIX: plonede
   PUBLIC_URL: plone.de

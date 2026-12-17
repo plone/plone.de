@@ -1,6 +1,9 @@
 # syntax=docker/dockerfile:1
+# Keep in sync with version.txt; CI and `make build-image` pass it as build arg.
+# The plone/server-* images for Plone 6.0.x ship Python 3.11.
+ARG PLONE_VERSION=6.0.17
+FROM plone/server-builder:${PLONE_VERSION} AS builder
 ARG PLONE_VERSION
-FROM plone/server-builder:${PLONE_VERSION:-6} as builder
 
 WORKDIR /app
 
@@ -10,7 +13,8 @@ COPY . .
 # Install local requirements and pre-compile mo files
 RUN <<EOT
     set -e
-    bin/pip install mxdev
+    sed "s/PLONE_VERSION/${PLONE_VERSION}/g" constraints-template.txt > constraints.txt
+    bin/pip install -c constraints.txt mxdev
     mv requirements-docker.txt requirements.txt
     bin/mxdev -c mx.ini
     bin/pip install -r requirements-mxdev.txt
@@ -18,7 +22,7 @@ RUN <<EOT
     rm -Rf src/
 EOT
 
-FROM plone/server-prod-config:${PLONE_VERSION:-6}
+FROM plone/server-prod-config:${PLONE_VERSION}
 
 LABEL maintainer="kitconcept GmbH <info@kitconcept.com>" \
       org.label-schema.name="kitconcept.com-backend" \

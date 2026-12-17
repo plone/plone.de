@@ -1,7 +1,9 @@
 ## 1.0.17 (unreleased)
 
-
-- Nothing changed yet.
+- Upgrade backend to Plone 6.0.17 on Python 3.11.18 (images, local venv and CI).
+  Pin add-ons to the versions running on plone.de. [fredvd]
+- Fix testing stack: backend service used the frontend image, and testing deploys
+  did not pass the image names. [fredvd]
 
 
 ## 1.0.16 (2025-05-08)

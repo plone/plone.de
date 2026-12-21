@@ -4,6 +4,9 @@
   Pin add-ons to the versions running on plone.de. [fredvd]
 - Fix testing stack: backend service used the frontend image, and testing deploys
   did not pass the image names. [fredvd]
+- Update GitHub Actions to their current major versions (Node 24) and
+  kitconcept/docker-stack-deploy to 1.6.0. Only deploy to live from a tag, and
+  run the testing workflows when their own workflow file changes. [fredvd]
 
 
 ## 1.0.16 (2025-05-08)

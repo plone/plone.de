@@ -1,3 +1,9 @@
+## 1.0.18 (unreleased)
+
+
+- Nothing changed yet.
+
+
 ## 1.0.17 (2026-12-24)
 
 - Upgrade backend to Plone 6.0.17 on Python 3.11.18 (images, local venv and CI).

@@ -1,4 +1,4 @@
-## 1.0.17 (unreleased)
+## 1.0.17 (2026-12-24)
 
 - Upgrade backend to Plone 6.0.17 on Python 3.11.18 (images, local venv and CI).
   Pin add-ons to the versions running on plone.de. [fredvd]

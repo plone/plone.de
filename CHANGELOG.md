@@ -7,6 +7,8 @@
 - Update GitHub Actions to their current major versions (Node 24) and
   kitconcept/docker-stack-deploy to 1.6.0. Only deploy to live from a tag, and
   run the testing workflows when their own workflow file changes. [fredvd]
+- Redeploy live: ask for the version to deploy, so a release can be rolled back,
+  and use the environment's database settings instead of an ENV_FILE secret. [fredvd]
 
 
 ## 1.0.16 (2025-05-08)

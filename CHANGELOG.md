@@ -9,6 +9,8 @@
   run the testing workflows when their own workflow file changes. [fredvd]
 - Redeploy live: ask for the version to deploy, so a release can be rolled back,
   and use the environment's database settings instead of an ENV_FILE secret. [fredvd]
+- Redeploy testing: pass the same variables as the backend and frontend testing
+  deploys instead of an ENV_FILE secret, and deploy the latest images. [fredvd]
 
 
 ## 1.0.16 (2025-05-08)

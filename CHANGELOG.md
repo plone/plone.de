@@ -1,7 +1,7 @@
 ## 1.0.18 (unreleased)
 
-
-- Nothing changed yet.
+- Upgrade backend to Plone 6.0.17.1, a security release with Zope 5.14.3 and
+  docutils 0.23.2. [fredvd]
 
 
 ## 1.0.17 (2026-12-24)

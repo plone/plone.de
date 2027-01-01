@@ -1,0 +1,73 @@
+name: Upgrade site
+description: Run devops/upgrade-site.sh for a deployed stack, see UPGRADE.md
+
+inputs:
+  stack:
+    description: Name of the stack
+    required: true
+  command:
+    description: check, backup, upgrade, or restore
+    required: true
+  backup:
+    description: Backup to restore
+    default: ""
+  registry_user:
+    description: User for ghcr.io
+    required: true
+  registry_password:
+    description: Token that can read the images
+    required: true
+  remote_host:
+    description: Swarm manager
+    required: true
+  remote_port:
+    description: SSH port of the Swarm manager
+    required: true
+  remote_user:
+    description: SSH user on the Swarm manager
+    required: true
+  remote_private_key:
+    description: SSH key of this user
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Connect to the cluster
+      shell: bash
+      env:
+        REGISTRY_USER: ${{ inputs.registry_user }}
+        REGISTRY_PASSWORD: ${{ inputs.registry_password }}
+        REMOTE_HOST: ${{ inputs.remote_host }}
+        REMOTE_PORT: ${{ inputs.remote_port }}
+        REMOTE_USER: ${{ inputs.remote_user }}
+        REMOTE_PRIVATE_KEY: ${{ inputs.remote_private_key }}
+      run: |
+        mkdir -p -m 700 ~/.ssh
+        umask 077
+        printf '%s\n' "$REMOTE_PRIVATE_KEY" > ~/.ssh/upgrade-site
+        ssh-keyscan -p "$REMOTE_PORT" "$REMOTE_HOST" > ~/.ssh/upgrade-site-hosts
+        # The script calls docker often, let all calls share one connection.
+        cat >> ~/.ssh/config <<END
+        Host upgrade-site
+          HostName $REMOTE_HOST
+          Port $REMOTE_PORT
+          User $REMOTE_USER
+          IdentityFile ~/.ssh/upgrade-site
+          UserKnownHostsFile ~/.ssh/upgrade-site-hosts
+          ControlMaster auto
+          ControlPath ~/.ssh/upgrade-site-%C
+          ControlPersist 60
+          ServerAliveInterval 30
+        END
+        printf '%s' "$REGISTRY_PASSWORD" |
+          docker login ghcr.io --username "$REGISTRY_USER" --password-stdin
+
+    - name: Run upgrade-site.sh
+      shell: bash
+      env:
+        DOCKER_HOST: ssh://upgrade-site
+        STACK: ${{ inputs.stack }}
+        COMMAND: ${{ inputs.command }}
+        BACKUP: ${{ inputs.backup }}
+      run: devops/upgrade-site.sh "$STACK" "$COMMAND" "$BACKUP"

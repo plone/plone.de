@@ -2,9 +2,17 @@
 
 - Upgrade backend to Plone 6.0.17.1, a security release with Zope 5.14.3 and
   docutils 0.23.2. [fredvd]
+- Upgrade backend to Plone 6.2.4 on Python 3.13. Remove kitconcept.api,
+  kitconcept.contentcreator, and collective.exportimport. [jensens]
+- Upgrade frontend to Volto 19.9.0 and Volto Light Theme 8.3.2. The frontend is
+  now a pnpm project with the policy add-on in `packages/volto-plonede`. [jensens]
 - Upgrade @kitconcept/volto-dsgvo-banner to 4.0.1, so cookie banner blockers no
-  longer leave a gray overlay that blocks the site. Override the maps and video
-  blocks in volto-plonede, because 4.x targets Volto 19. [jensens]
+  longer leave a gray overlay that blocks the site. [jensens]
+- Add `kitconcept.voltolighttheme`, so header, footer, and menus are settings of
+  the site. An upgrade step fills in the current links. [jensens]
+- Upgrade the database after each deploy, with a backup and a way back. Add a
+  workflow to check, back up, upgrade, or restore a site. See `UPGRADE.md`.
+  [jensens]
 
 
 ## 1.0.17 (2026-12-24)

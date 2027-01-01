@@ -47,7 +47,6 @@ payload = {
     "profile_id": _DEFAULT_PROFILE,
     "extension_ids": [
         "plonede:default",
-        "plonede:initial",
     ],
     "setup_content": False,
     "default_language": "de",

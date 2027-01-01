@@ -1,8 +1,6 @@
-from kitconcept import api
-from kitconcept.contentcreator.creator import content_creator_from_folder
-from pathlib import Path
-from plonede import logger
+from plone import api
 from Products.CMFPlone.interfaces import INonInstallable
+from zope.i18n import translate
 from zope.interface import implementer
 
 
@@ -15,31 +13,34 @@ class HiddenProfiles(object):
         ]
 
 
-def populate_portal(context):
-    """Post install script"""
-    portal = api.portal.get()
-    post_install(portal)
-    # Create Initial content
-    import_content(portal)
-    logger.info("Created initial content")
+def site_action_links(portal):
+    """Return the visible site actions as links for Volto Light Theme."""
+    portal_url = portal.absolute_url()
+    actions = api.portal.get_tool("portal_actions").listFilteredActionsFor(portal)
+    language = api.portal.get_default_language()
+    links = []
+    for action in actions.get("site_actions", []):
+        title = translate(action["title"], target_language=language)
+        # Relative links work on every host the database is used with.
+        path = action["url"].removeprefix(portal_url)
+        links.append(
+            {
+                "@id": action["id"],
+                "title": title,
+                "href": [{"@id": path, "title": title}],
+                "openLinkInNewTab": False,
+            }
+        )
+    return links
+
+
+def set_site_links(portal):
+    """Show the site actions in header and footer, unless links are set."""
+    for field in ("header_actions", "footer_links"):
+        if not getattr(portal, field, None):
+            setattr(portal, field, site_action_links(portal))
 
 
 def post_install(context):
-    """Post install script"""
-    portal = api.portal.get()
-    logger.info(portal.title)
-
-
-def package_root_folder() -> Path:
-    """Get the dlr.internet fs path."""
-    current_folder = Path(__file__).parent.resolve()
-    return current_folder.parent
-
-
-def import_content(context):
-    """Creates dlr content"""
-    cc_folder = package_root_folder() / "content_creator"
-    content_creator_from_folder(
-        folder_name=cc_folder,
-        base_image_path=cc_folder / "images",
-    )
+    """Post install script of the default profile."""
+    set_site_links(api.portal.get())

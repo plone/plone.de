@@ -33,7 +33,7 @@
             name="login"
             i18n:domain="plone"
     >
-      <property name="visible">False</property>
+      <property name="visible">True</property>
     </object>
     <object meta_type="CMF Action"
             name="join"

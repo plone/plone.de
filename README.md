@@ -6,10 +6,16 @@ The german destination for Plone
 
 ### Development Setup
 
-- Python 3.11 (see `backend/.python-version`)
-- Node ^18 || ^20
-- yarn
+- Python 3.13 (see `backend/.python-version`)
+- Node 24
+- pnpm (run `corepack enable`)
 - Docker
+
+See [`frontend/README.md`](frontend/README.md) for the commands of the frontend.
+
+## Upgrade the deployed site
+
+See [`UPGRADE.md`](UPGRADE.md).
 
 ## Structure
 

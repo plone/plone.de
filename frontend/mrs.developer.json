@@ -1,5 +1,10 @@
 {
-  "volto-plonede": {
-    "local": "addons/volto-plonede/src"
+  "core": {
+    "output": "./",
+    "package": "@plone/volto",
+    "url": "git@github.com:plone/volto.git",
+    "https": "https://github.com/plone/volto.git",
+    "tag": "19.9.0",
+    "filterBlobs": true
   }
 }

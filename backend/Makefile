@@ -32,9 +32,9 @@ IMAGE_NAME=ghcr.io/jonaspiterek/plone.de-backend
 IMAGE_TAG=latest
 
 # Python checks
-# The Plone 6.0 Docker images run Python 3.11, so develop on 3.11 too.
+# The Plone 6.2 Docker images run Python 3.13, so develop on 3.13 too.
 # With pyenv, .python-version selects the exact patch release.
-PYTHON_VERSION_REQUIRED=3.11
+PYTHON_VERSION_REQUIRED=3.13
 PYTHON?=python$(PYTHON_VERSION_REQUIRED)
 
 # installed?

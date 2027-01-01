@@ -1,0 +1,55 @@
+name: Upgrade the database of a site
+
+# Runs after a deploy, see UPGRADE.md. Start it from the branch or tag that is
+# deployed. Do not cancel a running upgrade or restore.
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Site"
+        required: true
+        type: choice
+        options:
+          - testing.plone.de
+          - plone.de
+      command:
+        description: "check changes nothing, upgrade includes a backup"
+        required: true
+        type: choice
+        options:
+          - check
+          - backup
+          - upgrade
+          - restore
+      backup:
+        description: "Only for restore: VOLUME/NODE/FILE from the log of the backup"
+        required: false
+        type: string
+
+run-name: "${{ inputs.site }}: ${{ inputs.command }} ${{ inputs.backup }}"
+
+jobs:
+
+  upgrade-site:
+    # The same groups as the deploys, so that they never run at the same time.
+    concurrency: ${{ inputs.site == 'plone.de' && 'deploy' || 'deploy_testing' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.site }}
+      url: https://${{ inputs.site }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run ${{ inputs.command }}
+        uses: ./.github/actions/upgrade-site
+        with:
+          stack: ${{ inputs.site == 'plone.de' && 'plone-de' || 'testing-plone-de' }}
+          command: ${{ inputs.command }}
+          backup: ${{ inputs.backup }}
+          registry_user: ${{ github.actor }}
+          registry_password: ${{ secrets.DEPLOY_GHCR_READ_TOKEN }}
+          remote_host: ${{ vars.DEPLOY_HOST }}
+          remote_port: ${{ vars.DEPLOY_PORT }}
+          remote_user: ${{ vars.DEPLOY_USER }}
+          remote_private_key: ${{ secrets.DEPLOY_SSH }}

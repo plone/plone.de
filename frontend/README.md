@@ -1,56 +1,24 @@
-## Documentation
+# Frontend of plone.de
 
-A training on how to create your own website using Volto is available as part of the Plone training at [https://training.plone.org/5/volto/index.html](https://training.plone.org/5/volto/index.html).
+Volto project with the policy add-on `packages/volto-plonede`.
+It uses [Volto Light Theme](https://github.com/kitconcept/volto-light-theme).
 
-## Quick Start
+## Development
 
-Below is a list of commands you will probably find useful.
+You need Node.js 24, pnpm (through `corepack enable`), and make.
 
-### `yarn start`
+| Command | Purpose |
+|---|---|
+| `make install` | Check out Volto into `core` and install all packages |
+| `make start` | Start the development server on http://localhost:3000 |
+| `make build` | Create a production build |
+| `make lint` | Run ESLint, Prettier, and Stylelint |
+| `make format` | Fix what the linters can fix |
+| `make test` | Run the unit tests |
+| `make i18n` | Update the translation files |
+| `make build-image` | Build the Docker image |
 
-Runs the project in development mode.
-You can view your application at `http://localhost:3000`
+## Change the Volto version
 
-The page will reload if you make edits.
-
-### `yarn build`
-
-Builds the app for production to the build folder.
-
-The build is minified and the filenames include the hashes.
-Your app is ready to be deployed!
-
-### `yarn start:prod`
-
-Runs the compiled app in production.
-
-You can again view your application at `http://localhost:3000`
-
-### `yarn test`
-
-Runs the test watcher (Jest) in an interactive mode.
-By default, runs tests related to files changed since the last commit.
-
-### `yarn i18n`
-
-Runs the test i18n runner which extracts all the translation strings and
-generates the needed files.
-
-### mrs-developer
-
-[mrs-developer](https://github.com/collective/mrs-developer) is a great tool
-for developing multiple packages at the same time.
-
-mrs-developer should work with this project by running the configured shortcut script:
-
-```bash
-yarn develop
-```
-
-Volto's latest razzle config will pay attention to your tsconfig.json (or jsconfig.json) file for any customizations.
-
-In case you don't want (or can't) install mrs-developer globally, you can install it in this project by running:
-
-```bash
-yarn add -W mrs-developer
-```
+Run `make update-volto VERSION=19.9.0` with the version you want.
+The CI and the Docker image read the version from `mrs.developer.json`.

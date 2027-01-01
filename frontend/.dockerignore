@@ -1,6 +1,6 @@
-build
-cypress
-node_modules
-omelette
-Dockerfile
 *.log
+build
+cache
+cypress
+Dockerfile
+node_modules

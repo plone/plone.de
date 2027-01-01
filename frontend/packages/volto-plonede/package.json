@@ -1,0 +1,69 @@
+{
+  "name": "volto-plonede",
+  "version": "1.0.0",
+  "description": "Policy and theme of plone.de",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "homepage": "https://github.com/plone/plone.de",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:plone/plone.de.git",
+    "directory": "frontend/packages/volto-plonede"
+  },
+  "scripts": {
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
+  },
+  "addons": [
+    "@eeacms/volto-accordion-block",
+    "@eeacms/volto-matomo",
+    "@kitconcept/volto-button-block",
+    "@kitconcept/volto-dsgvo-banner",
+    "@kitconcept/volto-export",
+    "@kitconcept/volto-heading-block",
+    "@kitconcept/volto-introduction-block",
+    "@kitconcept/volto-separator-block",
+    "@kitconcept/volto-logos-block",
+    "@kitconcept/volto-slider-block",
+    "@plone-collective/volto-authomatic",
+    "volto-form-block",
+    "@kitconcept/volto-light-theme"
+  ],
+  "dependencies": {
+    "@eeacms/volto-accordion-block": "14.1.0",
+    "@eeacms/volto-matomo": "8.0.0",
+    "@kitconcept/volto-button-block": "5.1.0",
+    "@kitconcept/volto-dsgvo-banner": "4.0.1",
+    "@kitconcept/volto-export": "1.1.0",
+    "@kitconcept/volto-heading-block": "2.6.1",
+    "@kitconcept/volto-introduction-block": "1.5.0",
+    "@kitconcept/volto-separator-block": "5.1.0",
+    "@kitconcept/volto-logos-block": "4.1.0",
+    "@kitconcept/volto-slider-block": "7.2.0",
+    "@plone-collective/volto-authomatic": "3.1.1",
+    "volto-form-block": "3.20.0",
+    "@kitconcept/volto-light-theme": "8.3.2"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-intl": "3.12.1"
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "react-intl": "3.12.1",
+    "typescript": "^5.7.3",
+    "vitest": "catalog:"
+  },
+  "private": true
+}

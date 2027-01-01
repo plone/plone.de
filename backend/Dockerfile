@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Keep in sync with version.txt; CI and `make build-image` pass it as build arg.
-# The plone/server-* images for Plone 6.0.x ship Python 3.11.
-ARG PLONE_VERSION=6.0.17.1
+# The plone/server-* images for Plone 6.2.x ship Python 3.13.
+ARG PLONE_VERSION=6.2.4
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 ARG PLONE_VERSION
 

@@ -2966,13 +2966,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@kitconcept/volto-dsgvo-banner@npm:2.3.2":
-  version: 2.3.2
-  resolution: "@kitconcept/volto-dsgvo-banner@npm:2.3.2"
+"@kitconcept/volto-dsgvo-banner@npm:4.0.1":
+  version: 4.0.1
+  resolution: "@kitconcept/volto-dsgvo-banner@npm:4.0.1"
   dependencies:
     "@datapunt/matomo-tracker-js": 0.5.1
     react-ga4: ^2.1.0
-  checksum: 2b1b9a55117ee7640a7f5900938cd5f37438296a3a7b27f25ae8d0a3f3c84840933b6be3d28f166fa038f9a28b7f413aac1ea3e166f6f54290fe8547a49859fd
+  peerDependencies:
+    react: 18.2.0
+    react-dom: 18.2.0
+  checksum: 636ebd5a3da801ecdc66b66556e25e5ad7f8044776c856f7d02a58116a4bd08fbc33dfabbc73f476dec70880a34d67bf121a4b4d6c0788c01e85ebb425562b95
   languageName: node
   linkType: hard
 
@@ -27347,7 +27350,7 @@ __metadata:
     "@eeacms/volto-accordion-block": 10.3.0
     "@eeacms/volto-matomo": 4.1.3
     "@kitconcept/volto-button-block": 2.3.1
-    "@kitconcept/volto-dsgvo-banner": 2.3.2
+    "@kitconcept/volto-dsgvo-banner": 4.0.1
     "@kitconcept/volto-export": 1.1.0
     "@kitconcept/volto-heading-block": 2.4.0
     "@kitconcept/volto-introduction-block": 1.0.0

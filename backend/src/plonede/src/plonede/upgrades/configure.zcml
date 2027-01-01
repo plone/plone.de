@@ -3,17 +3,31 @@
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     >
 
-  <!-- Example upgrade step
   <genericsetup:upgradeSteps
       profile="plonede:default"
       source="20220922001"
-      destination="20230229001"
+      destination="20270101001"
       >
-    <genericsetup:upgradeDepends
-        title="Update registry value"
-        import_steps="plone.app.registry"
+    <genericsetup:upgradeStep
+        title="Install Volto Light Theme"
+        handler=".v20270101001.install_theme"
+        />
+    <genericsetup:upgradeStep
+        title="Enable the header, theme, and footer settings of the site"
+        handler=".v20270101001.enable_theme_settings"
+        />
+    <genericsetup:upgradeStep
+        title="Show the login link"
+        handler=".v20270101001.show_login_link"
+        />
+    <genericsetup:upgradeStep
+        title="Keep the site actions in header and footer"
+        handler=".v20270101001.add_site_links"
+        />
+    <genericsetup:upgradeStep
+        title="Forget the removed profile plonede:initial"
+        handler=".v20270101001.forget_initial_profile"
         />
   </genericsetup:upgradeSteps>
-  -->
 
 </configure>

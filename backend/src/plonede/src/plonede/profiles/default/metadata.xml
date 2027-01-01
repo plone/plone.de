@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-  <version>20220922001</version>
+  <version>20270101001</version>
   <dependencies>
     <dependency>profile-plone.volto:default</dependency>
+    <dependency>profile-kitconcept.voltolighttheme:default</dependency>
     <dependency>profile-pas.plugins.authomatic:default</dependency>
   </dependencies>
 </metadata>

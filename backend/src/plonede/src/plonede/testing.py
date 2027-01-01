@@ -24,7 +24,6 @@ class Layer(PloneSandboxLayer):
 
     def setUpPloneSite(self, portal):
         applyProfile(portal, "plonede:default")
-        applyProfile(portal, "plonede:initial")
 
 
 FIXTURE = Layer()

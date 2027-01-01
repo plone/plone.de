@@ -1,0 +1,32 @@
+// Keep the look of plone.de with Volto Light Theme 8.
+:root {
+  --link-foreground-color: var(--link-color);
+}
+
+// Black marker below the current navigation item, the default is light grey.
+.navigation .item.active::before,
+.navigation .active::before {
+  border-bottom-color: #000 !important;
+}
+
+// Dark box with white text on the slides.
+.block.slider .slide,
+.block.slider .teaser-item {
+  --flagColor: #000;
+  --flagColor-foreground: #fff;
+}
+
+// Caption below a logo.
+.block.logos .logos-container .item:has(.logo-caption) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.block.logos .logo-caption {
+  margin: 32px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}

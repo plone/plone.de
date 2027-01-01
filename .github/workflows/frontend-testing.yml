@@ -8,7 +8,7 @@ on:
       - '.github/workflows/frontend-testing.yml'
 
 env:
-  node-version: 22.x
+  node-version: 24.x
   IMAGE_NAME_PREFIX: ghcr.io/plone/plone.de
   IMAGE_NAME_SUFFIX: frontend
   STACK_PARAM: latest
@@ -38,7 +38,7 @@ jobs:
         id: vars
         run: |
           echo "TAG=$(cat version.txt)" >> $GITHUB_OUTPUT
-          python3 -c 'import json; data = json.load(open("frontend/package.json")); print("VOLTO_VERSION=" + data["dependencies"]["@plone/volto"])' >> $GITHUB_OUTPUT
+          python3 -c 'import json; data = json.load(open("frontend/mrs.developer.json")); print("VOLTO_VERSION=" + data["core"]["tag"])' >> $GITHUB_OUTPUT
           echo "PLONE_VERSION=$(cat backend/version.txt)" >> $GITHUB_OUTPUT
       - name: Test vars
         working-directory: "."
@@ -54,18 +54,21 @@ jobs:
       - name: Checkout codebase
         uses: actions/checkout@v7
 
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable pnpm
+
       - name: Use Node.js ${{ env.node-version }}
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
-          cache: 'yarn'
-          cache-dependency-path: 'frontend/yarn.lock'
+          cache: 'pnpm'
+          cache-dependency-path: 'frontend/pnpm-lock.yaml'
 
       - name: Install packages
         run: make install
 
       - name: Lint
-        run: yarn run lint:ci
+        run: pnpm lint
 
   prettier:
     if: github.ref_type == 'branch'
@@ -74,11 +77,21 @@ jobs:
       - name: Checkout codebase
         uses: actions/checkout@v7
 
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable pnpm
+
+      - name: Use Node.js ${{ env.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.node-version }}
+          cache: 'pnpm'
+          cache-dependency-path: 'frontend/pnpm-lock.yaml'
+
       - name: Install packages
         run: make install
 
       - name: Run Prettier
-        run: yarn run prettier
+        run: pnpm prettier
 
   i18n:
     if: github.ref_type == 'branch'
@@ -88,18 +101,21 @@ jobs:
       - name: Checkout codebase
         uses: actions/checkout@v7
 
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable pnpm
+
       - name: Use Node.js ${{ env.node-version }}
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
-          cache: 'yarn'
-          cache-dependency-path: 'frontend/yarn.lock'
+          cache: 'pnpm'
+          cache-dependency-path: 'frontend/pnpm-lock.yaml'
 
       - name: Install packages
         run: make install
 
       - name: Test i18n sync
-        run: make i18n-ci
+        run: make ci-i18n
 
   unit:
     if: github.ref_type == 'branch'
@@ -108,18 +124,21 @@ jobs:
       - name: Checkout codebase
         uses: actions/checkout@v7
 
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable pnpm
+
       - name: Use Node.js ${{ env.node-version }}
         uses: actions/setup-node@v7
         with:
           node-version: ${{ env.node-version }}
-          cache: 'yarn'
-          cache-dependency-path: 'frontend/yarn.lock'
+          cache: 'pnpm'
+          cache-dependency-path: 'frontend/pnpm-lock.yaml'
 
       - name: Install packages
         run: make install
 
       - name: Test
-        run: make test
+        run: make ci-test
 
   release:
     if: ${{ github.ref == 'refs/heads/main' }}

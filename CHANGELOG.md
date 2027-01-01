@@ -2,6 +2,9 @@
 
 - Upgrade backend to Plone 6.0.17.1, a security release with Zope 5.14.3 and
   docutils 0.23.2. [fredvd]
+- Upgrade @kitconcept/volto-dsgvo-banner to 4.0.1, so cookie banner blockers no
+  longer leave a gray overlay that blocks the site. Override the maps and video
+  blocks in volto-plonede, because 4.x targets Volto 19. [jensens]
 
 
 ## 1.0.17 (2026-12-24)

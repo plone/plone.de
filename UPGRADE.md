@@ -95,7 +95,8 @@ Start both workflows from `main`:
 > The restore removes all changes that were made after the backup.
 
 Do both steps.
-Plone 6.0 cannot work with an upgraded database, and Volto 18 cannot show logos that were saved with Volto 19.
+Plone 6.0 does not support an upgraded database.
+Volto 18 shows an error on pages with logos that were saved with Volto 19.
 
 ## Run the script without GitHub
 
